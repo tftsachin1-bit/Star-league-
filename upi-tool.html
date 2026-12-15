@@ -1,0 +1,73 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Star League · UPI Code Generator + Flip</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#070612;--s:rgba(255,255,255,.06);--l:rgba(255,255,255,.12);--fg:#f4f1ff;--m:#a9a3c9;--a:#ffc23d;--hot:#ff4d8d;--good:#38f2a7}
+*{box-sizing:border-box}body{margin:0;font:15px "Plus Jakarta Sans",system-ui,sans-serif;color:var(--fg);min-height:100vh;background:radial-gradient(800px 460px at 10% -10%,rgba(124,77,255,.35),transparent 60%),radial-gradient(700px 420px at 95% 5%,rgba(255,77,141,.22),transparent 60%),var(--bg)}
+.w{max-width:760px;margin:0 auto;padding:18px 14px 60px}h1,h2{font-family:Outfit,sans-serif;margin:.2em 0}h1{font-size:1.7rem;background:linear-gradient(120deg,#fff,var(--a),var(--hot));-webkit-background-clip:text;background-clip:text;color:transparent}
+.c{background:var(--s);border:1px solid var(--l);border-radius:18px;padding:16px;margin:14px 0;backdrop-filter:blur(10px)}
+label{display:block;font-size:.8rem;color:var(--m);margin:10px 0 4px}
+input,select{width:100%;padding:11px 12px;border-radius:12px;border:1px solid var(--l);background:rgba(255,255,255,.06);color:var(--fg);font:inherit}
+.r{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.r>*{flex:1 1 140px}
+button{cursor:pointer;border:0;border-radius:999px;padding:10px 16px;font:600 .9rem Outfit,sans-serif;color:#1a1200;background:linear-gradient(135deg,var(--a),#ff8a5c)}
+button.g{background:transparent;color:var(--fg);border:1px solid var(--l)}
+.u{display:flex;gap:8px;align-items:center;margin:8px 0}.u input{flex:1}.u button{flex:0 0 auto;padding:9px 12px}
+.ok{color:var(--good)}.bad{color:var(--hot)}.sm{font-size:.82rem;color:var(--m)}
+.qrs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.q{background:var(--s);border:1px solid var(--l);border-radius:16px;padding:14px;text-align:center}
+.q .box{background:#fff;border-radius:12px;padding:10px;display:inline-block;margin:6px 0}
+.q small{display:block;word-break:break-all;color:var(--m)}
+pre{background:#0c0b1c;border:1px solid var(--l);border-radius:12px;padding:12px;overflow:auto;font-size:.8rem;white-space:pre-wrap;word-break:break-all}
+</style></head><body><div class="w">
+<h1>UPI Code Generator + Flip</h1>
+<p class="sm">Apne <b>khud ke</b> UPI IDs daalo. QR banao, aur flip system ka config copy karke index.html me paste karo.</p>
+
+<div class="c"><h2>1 · Payee &amp; Amount</h2>
+<div class="r"><div><label>Payee name (QR pe dikhega)</label><input id="pn" value="Beast Games"></div>
+<div><label>Amount ₹ (0 = player bharega)</label><input id="am" type="number" min="0" value="100"></div></div>
+<label>Note (optional)</label><input id="tn" value="Star League entry" maxlength="34"></div>
+
+<div class="c"><h2>2 · UPI IDs (Flip list)</h2>
+<div id="list"></div>
+<div class="r"><button class="g" id="add" type="button">+ Add UPI ID</button><button id="gen" type="button">Generate QR codes</button></div>
+<p class="sm">Sirf wahi IDs jo tumhari apni hain. Har ID ka QR niche banega aur invalid ID pe red warning aayegi.</p></div>
+
+<div class="c"><h2>3 · Flip mode</h2>
+<div class="r"><div><label>Mode</label><select id="mode">
+<option value="random">Random (har player ko random ID, almost barabar split)</option>
+<option value="time">Time (sabko ek time pe ek hi ID, har N minute me badalti hai)</option>
+<option value="round">Round (har device pe ek ke baad ek)</option></select></div>
+<div><label>Time mode: har kitne minute me flip</label><input id="min" type="number" min="1" value="30"></div></div>
+<p class="sm">Players ko QR/UPI note me <b>U1, U2...</b> tag milta hai, to bank statement me dekh sakte ho payment kis ID me aayi.</p></div>
+
+<div class="qrs" id="qrs"></div>
+
+<div class="c"><h2>4 · Config for index.html</h2>
+<pre id="cfg"></pre>
+<div class="r"><button id="cp" type="button">Copy config</button></div>
+<p class="sm">index.html me <b>var UPI_POOL = ...</b> wali line dhundo aur isse replace karo.</p></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+var H=["nyes","upi","ybl","ibl","axl","paytm","okaxis","okhdfcbank","okicici","oksbi","apl","sbi","hdfcbank","icici","axisbank","pnb","boi","cnrb","unionbank","idfcfirst","kotak","yesbank","indus","fbl","federal","rbl","aubank","jupiteraxis","fam","slice","postbank","airtel","jio","freecharge","ikwik","pthdfc","ptyes","ptsbi","ptaxis"];
+function valid(u){if(/^[0-9]{9,18}@[A-Za-z]{4}0[A-Za-z0-9]{6}\.ifsc\.npci$/i.test(u||""))return true;var m=/^([a-zA-Z0-9.\-_]{3,60})@([a-zA-Z]{2,30})$/.exec(u||"");return !!m&&H.indexOf(m[2].toLowerCase())>-1}
+var $=function(i){return document.getElementById(i)},ids=["beastgames@ybl","Sachinmauryaa@fam","43521060650@SBIN0012529.ifsc.npci"];
+try{var sv=JSON.parse(localStorage.getItem("sl_upi_tool")||"null");if(sv){ids=sv.ids||ids;["pn","am","tn","mode","min"].forEach(function(k){if(sv[k]!=null)$(k).value=sv[k]})}}catch(e){}
+function save(){try{var o={ids:ids};["pn","am","tn","mode","min"].forEach(function(k){o[k]=$(k).value});localStorage.setItem("sl_upi_tool",JSON.stringify(o))}catch(e){}}
+function draw(){var l=$("list");l.innerHTML="";ids.forEach(function(u,i){var d=document.createElement("div");d.className="u";
+d.innerHTML='<span class="sm">U'+(i+1)+'</span><input value="'+u.replace(/"/g,"&quot;")+'" placeholder="name@okaxis" autocapitalize="off"><span class="'+(valid(u)?"ok":"bad")+'">'+(valid(u)?"✔":"✖")+'</span><button class="g" type="button">✕</button>';
+d.querySelector("input").oninput=function(e){ids[i]=e.target.value.trim();save();cfg();var s=d.querySelector("span.ok,span.bad");s.className=valid(ids[i])?"ok":"bad";s.textContent=valid(ids[i])?"✔":"✖"};
+d.querySelector("button").onclick=function(){if(ids.length>1){ids.splice(i,1);draw();cfg();save()}};l.appendChild(d)})}
+function url(u,i){var am=Number($("am").value)||0;return"upi://pay?pa="+u+"&pn="+encodeURIComponent($("pn").value)+(am?"&am="+am.toFixed(2):"")+"&cu=INR&tn="+encodeURIComponent(($("tn").value||"").slice(0,34)+" U"+(i+1))}
+function gen(){save();var q=$("qrs");q.innerHTML="";ids.forEach(function(u,i){var c=document.createElement("div");c.className="q";
+if(!valid(u)){c.innerHTML='<b class="bad">U'+(i+1)+': invalid UPI ID</b><small>'+(u||"(empty)")+'</small>';q.appendChild(c);return}
+var link=url(u,i);c.innerHTML='<b>U'+(i+1)+'</b><br><div class="box"></div><small>'+u+'</small><div class="r" style="margin-top:8px"><button class="g" type="button">Copy link</button><button type="button">Download PNG</button></div>';
+q.appendChild(c);new QRCode(c.querySelector(".box"),{text:link,width:190,height:190,colorDark:"#000",colorLight:"#fff",correctLevel:QRCode.CorrectLevel.M});
+var b=c.querySelectorAll("button");b[0].onclick=function(){navigator.clipboard.writeText(link);b[0].textContent="Copied ✔"};
+b[1].onclick=function(){var cv=c.querySelector("canvas"),a=document.createElement("a");a.href=cv.toDataURL("image/png");a.download="upi-U"+(i+1)+".png";a.click()}})}
+function cfg(){var ok=ids.filter(valid);$("cfg").textContent='var UPI_POOL = '+JSON.stringify(ok)+', UPI_MODE = "'+$("mode").value+'", UPI_FLIP_MIN = '+(Number($("min").value)||30)+', UPI_NAME = '+JSON.stringify($("pn").value)+';'}
+$("add").onclick=function(){ids.push("");draw();cfg()};$("gen").onclick=gen;
+$("cp").onclick=function(){navigator.clipboard.writeText($("cfg").textContent);$("cp").textContent="Copied ✔"};
+["pn","am","tn","mode","min"].forEach(function(k){$(k).oninput=function(){save();cfg()}});
+draw();cfg();gen();
+</script></body></html>

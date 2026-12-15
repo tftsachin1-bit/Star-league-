@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#060508">
+<title>Star League Admin · Beast Games</title>
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Russo+One&display=swap">
+<style>
+:root{--bg:#060508;--surface:#111017;--surface2:#1a1520;--line:#2a1f26;--fg:#eef1ff;--muted:#9aa3c4;--accent:#ff2b2b;--good:#3dffa2;--warn:#ffb703;--font-d:"Russo One","Arial Black",sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(700px 400px at 90% -10%,rgba(255,43,43,.16),transparent 60%),var(--bg);color:var(--fg);font:500 18px/1.45 "Rajdhani",system-ui,sans-serif;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+.bar{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px;background:rgba(6,5,8,.92);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:8px;font:italic 400 1.2rem var(--font-d);letter-spacing:.05em}.brand span{color:var(--accent)}.brand small{font:700 .7rem "Rajdhani";letter-spacing:.2em;color:var(--muted);margin-left:6px}
+main{max-width:920px;margin:0 auto;padding:16px}
+h2{font:italic 400 1.5rem var(--font-d);text-transform:uppercase;margin:4px 0 14px}
+input,select,button{font:inherit;color:inherit}
+input,select{width:100%;min-height:46px;background:#0a0810;border:1px solid var(--line);border-radius:4px;padding:8px 12px;margin-top:4px}
+input[type=checkbox]{width:22px;min-height:22px;margin:0}
+input:focus-visible,select:focus-visible{outline:2px solid var(--accent)}
+label{display:block;font-size:.95rem;font-weight:700;color:var(--muted)}
+.btn{min-height:46px;border:0;padding:8px 18px;background:var(--accent);color:#fff;font:italic 400 .9rem var(--font-d);text-transform:uppercase;letter-spacing:.05em;cursor:pointer;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
+.btn.ghost{background:#221a26}.btn.good{background:var(--good);color:#04150c}.btn.sm{min-height:38px;padding:6px 14px}.btn[disabled]{opacity:.5}
+.box{background:linear-gradient(180deg,var(--surface),#0b0910);border:1px solid var(--line);border-left:4px solid var(--accent);padding:14px;margin-bottom:12px}
+.row{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.muted{color:var(--muted);font-size:.95rem}.msg{color:var(--accent);min-height:1.3em;margin:8px 0}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:18px}
+.stat{background:var(--surface);border:1px solid var(--line);padding:14px}.stat b{display:block;font:400 1.9rem var(--font-d);color:var(--good)}.stat.hot b{color:var(--accent)}.stat span{color:var(--muted);font-size:.95rem}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 14px}
+.tab{border:1px solid var(--line);background:transparent;border-radius:999px;padding:6px 14px;cursor:pointer;color:var(--muted);font-weight:700}
+.tab[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.pill{display:inline-block;border-radius:999px;padding:1px 10px;font-size:.8rem;font-weight:700;border:1px solid var(--line);margin-right:6px;text-transform:uppercase}
+.pill.paid,.pill.verified{color:var(--good);border-color:var(--good)}.pill.submitted{color:var(--warn);border-color:var(--warn)}.pill.rejected,.pill.refunded{color:var(--accent);border-color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:12px 0}
+.grid dt{font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}.grid dd{margin:2px 0 0;font-weight:700;word-break:break-word}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:10px}
+.rh{font:italic 400 1.1rem var(--font-d);margin:18px 0 8px;color:var(--accent);text-transform:uppercase}
+.imgs img{width:100%;max-height:320px;object-fit:contain;background:#000;border:1px solid var(--line);margin:8px 0}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+#tabbar{position:fixed;left:0;right:0;bottom:0;z-index:10;display:flex;background:rgba(10,8,14,.96);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+#tabbar button{flex:1;background:none;border:0;padding:12px 4px;color:var(--muted);font:700 .95rem "Rajdhani";text-transform:uppercase;letter-spacing:.06em;cursor:pointer;position:relative}
+#tabbar button[aria-current=page]{color:#fff;box-shadow:inset 0 3px 0 var(--accent)}
+#tabbar i{position:absolute;top:6px;right:18%;background:var(--accent);color:#fff;border-radius:999px;font:700 .72rem "Rajdhani";padding:0 6px;font-style:normal}
+#tabbar{overflow-x:auto;scrollbar-width:none}#tabbar::-webkit-scrollbar{display:none}
+#tabbar button{min-width:0}
+@media (max-width:520px){#tabbar button{padding:12px 1px;font-size:.68rem;letter-spacing:0}#tabbar i{right:6%;top:4px}}
+.pairgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin-top:10px}
+.pairgrid .box{margin:0}
+.vs{font:italic 400 .85rem var(--font-d);color:var(--muted);text-transform:uppercase}
+[hidden]{display:none!important}
+.logomark{height:30px;width:auto;flex:none;display:block}
+</style>
+<style id="adm-theme">
+/* ===== Star League ADMIN · "Command Center" redesign (override layer) ===== */
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap");
+:root{--bg:#0a0916;--surface:rgba(255,255,255,.055);--surface2:rgba(255,255,255,.09);--line:rgba(255,255,255,.1);--fg:#f4f1ff;--muted:#a9a3c9;--accent:#8b5cf6;--good:#34e8a0;--warn:#ffc23d;--bad:#ff5d7a;--font-d:"Outfit",system-ui,sans-serif;--side:236px}
+body{font:500 15px/1.5 "Plus Jakarta Sans",system-ui,sans-serif!important;background:radial-gradient(900px 500px at 10% -10%,rgba(139,92,246,.30),transparent 60%),radial-gradient(700px 420px at 100% 0,rgba(255,77,141,.16),transparent 60%),var(--bg)!important;background-attachment:fixed!important}
+h2{font:700 1.45rem var(--font-d)!important;text-transform:none!important;letter-spacing:-.01em;margin:4px 0 14px}
+.rh{font:700 1rem var(--font-d)!important;font-style:normal!important;text-transform:none!important;color:var(--fg)!important;margin:20px 0 8px;display:flex;align-items:center;gap:8px}
+.rh::before{content:"";width:4px;height:16px;border-radius:4px;background:linear-gradient(var(--accent),#ff4d8d)}
+.bar{background:rgba(10,9,22,.7)!important;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)!important}
+.brand{font:800 1.1rem var(--font-d)!important;font-style:normal!important;letter-spacing:.02em}.brand span{background:linear-gradient(120deg,#8b5cf6,#ff4d8d);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.brand small{background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:2px 9px;font:700 .62rem "Plus Jakarta Sans"!important}
+#pgTitle{display:none;font:700 1.15rem var(--font-d)}
+main{max-width:1100px!important;padding:18px 16px!important}
+.box{background:var(--surface)!important;border:1px solid var(--line)!important;border-radius:16px!important;padding:16px!important;box-shadow:0 8px 30px rgba(0,0,0,.28);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+#loginForm{max-width:400px!important;margin:8vh auto!important;padding:26px!important;box-shadow:0 20px 60px rgba(139,92,246,.25)}
+input,select{background:rgba(255,255,255,.06)!important;border:1px solid var(--line)!important;border-radius:12px!important;min-height:44px}
+input:focus-visible,select:focus-visible{outline:2px solid var(--accent)!important;border-color:transparent!important}
+label{font-size:.82rem!important;font-weight:600!important}
+.btn{clip-path:none!important;border-radius:999px!important;font:700 .88rem var(--font-d)!important;font-style:normal!important;text-transform:none!important;letter-spacing:0!important;background:linear-gradient(135deg,#8b5cf6,#ff4d8d)!important;color:#fff!important;box-shadow:0 6px 20px rgba(139,92,246,.35);transition:transform .15s,filter .15s}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.1)}
+.btn.ghost{background:var(--surface2)!important;border:1px solid var(--line)!important;box-shadow:none}
+.btn.good{background:linear-gradient(135deg,#34e8a0,#18b97c)!important;color:#04150c!important;box-shadow:0 6px 20px rgba(52,232,160,.25)}
+.msg{color:var(--bad)!important}
+.stats{grid-template-columns:repeat(2,1fr)!important;gap:12px!important}
+.stat{border-radius:16px!important;background:var(--surface)!important;border:1px solid var(--line)!important;padding:16px!important;position:relative;overflow:hidden}
+.stat::after{content:"";position:absolute;right:-24px;top:-24px;width:84px;height:84px;border-radius:50%;background:radial-gradient(circle,rgba(139,92,246,.35),transparent 70%)}
+.stat b{font:800 1.9rem var(--font-d)!important;color:var(--fg)!important}.stat.hot b{color:var(--warn)!important}
+.stat span{font-size:.8rem!important;text-transform:uppercase;letter-spacing:.06em}
+.tab{border-radius:999px!important;font-weight:600!important}.tab[aria-pressed=true]{background:linear-gradient(135deg,#8b5cf6,#ff4d8d)!important;border-color:transparent!important}
+.pill{background:var(--surface2);border:0!important;font-size:.7rem!important;letter-spacing:.04em}
+.pill.paid,.pill.verified{background:rgba(52,232,160,.15);color:var(--good)}.pill.submitted{background:rgba(255,194,61,.15);color:var(--warn)}.pill.rejected,.pill.refunded{background:rgba(255,93,122,.15);color:var(--bad)}
+.grid dt{font-size:.68rem!important}.vs{font-family:var(--font-d)!important;font-style:normal!important}
+.imgs img{border-radius:12px}
+/* nav: bottom bar on phones */
+#tabbar{background:rgba(10,9,22,.9)!important;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--line)!important;padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px))!important}
+#tabbar button{display:flex;flex-direction:column;align-items:center;gap:1px;font:600 .64rem "Plus Jakarta Sans"!important;text-transform:none!important;letter-spacing:0!important;padding:6px 2px!important;border-radius:12px;min-width:54px!important}
+#tabbar button b{font-size:1.2rem;line-height:1.2}
+#tabbar button[aria-current=page]{color:#fff!important;box-shadow:none!important;background:linear-gradient(135deg,rgba(139,92,246,.45),rgba(255,77,141,.3))}
+#tabbar i{background:var(--bad)!important;top:2px!important;right:10%!important}
+/* desktop: sidebar */
+@media (min-width:900px){
+ body{padding-bottom:0!important;padding-left:var(--side)}
+ #tabbar{left:0!important;right:auto!important;top:0;bottom:0!important;width:var(--side);flex-direction:column;border-top:0!important;border-right:1px solid var(--line);padding:78px 12px 16px!important;overflow-y:auto;gap:4px}
+ #tabbar::before{content:"★ STAR LEAGUE";position:absolute;top:22px;left:20px;font:800 1.05rem var(--font-d);background:linear-gradient(120deg,#8b5cf6,#ff4d8d);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+ #tabbar button{flex:none!important;flex-direction:row;gap:12px;font:600 .95rem "Plus Jakarta Sans"!important;padding:11px 14px!important;justify-content:flex-start;text-align:left;width:100%}
+ #tabbar button b{font-size:1.15rem}
+ #tabbar button:hover{background:var(--surface2)}
+ #tabbar i{position:static!important;margin-left:auto}
+ .bar .brand{display:none}#pgTitle{display:block}
+ .stats{grid-template-columns:repeat(4,1fr)!important}
+ main{padding:24px!important}
+}
+
+</style>
+</head>
+<body>
+<div class="bar"><div class="brand"><img class="logomark" src="data:image/png;base64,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" alt="Star League logo" width="32" height="31">STAR <span>LEAGUE</span><small>ADMIN</small></div><div id="pgTitle"></div><button class="btn ghost sm" id="logout" hidden>Log out</button></div>
+<main>
+  <form class="box" id="loginForm" style="max-width:420px;margin:30px auto">
+    <h2>Admin login</h2>
+    <label for="ph">Mobile number</label><input id="ph" inputmode="numeric" maxlength="10" autocomplete="username">
+    <label for="pw" style="margin-top:12px">Password</label><input id="pw" type="password" autocomplete="current-password">
+    <div class="msg" id="loginMsg" role="alert"></div>
+    <button class="btn" type="submit">Log in</button>
+  </form>
+  <section id="v-overview" hidden></section>
+  <section id="v-pay" hidden></section>
+  <section id="v-rooms" hidden></section>
+  <section id="v-daily" hidden></section>
+  <section id="v-bracket" hidden></section>
+  <section id="v-board" hidden></section>
+  <section id="v-pairs" hidden></section>
+</main>
+<nav id="tabbar" hidden>
+  <button data-v="overview"><b>📊</b><span>Overview</span></button><button data-v="pay"><b>💳</b><span>Payments</span><i id="badge" hidden></i></button><button data-v="rooms"><b>🎮</b><span>Rooms</span></button><button data-v="daily"><b>📅</b><span>Daily</span></button><button data-v="bracket"><b>🏆</b><span>Bracket</span></button><button data-v="board"><b>📈</b><span>Board</span><i id="bdBadge" hidden>!</i></button><button data-v="pairs"><b>🤝</b><span>Pairs</span></button>
+</nav>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+(function () {
+  var sb = window.supabase.createClient("https://bndmjqidmnbyvoklnfft.supabase.co", "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJuZG1qcWlkbW5ieXZva2xuZmZ0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTIzOTU2MTEsImV4cCI6MjEwNzk3MTYxMX0._O5VKSRSrIoGiZ5ekDM6NBmSL9dlTp3VAqA4mtRUZjk");
+  var $ = function (id) { return document.getElementById(id); };
+  var regs = [], filter = "submitted", q = "", view = "overview";
+  function esc(v) { return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function when(t) { return t ? new Date(t).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" }) : "-"; }
+  function inr(n) { return "\u20B9" + Number(n || 0).toLocaleString("en-IN"); }
+  function call(n, a) { return sb.rpc(n, a).then(function (r) { if (r.error) { if (/not admin|login/i.test(r.error.message)) { sb.auth.signOut(); showLogin("This account is not an admin."); } throw r.error; } return r.data; }); }
+  function fail(e) { alert("Failed: " + (e && e.message ? e.message : e)); }
+
+  function showLogin(msg) {
+    $("loginForm").hidden = false; $("tabbar").hidden = true; $("logout").hidden = true;
+    ["overview", "pay", "rooms", "daily", "bracket", "board", "pairs"].forEach(function (v) { $("v-" + v).hidden = true; });
+    $("loginMsg").textContent = msg || "";
+  }
+  function start() { $("loginForm").hidden = true; $("tabbar").hidden = false; $("logout").hidden = false; go("overview"); checkBoard(); }
+  function go(v) {
+    view = v;
+    ["overview", "pay", "rooms", "daily", "bracket", "board", "pairs"].forEach(function (x) { $("v-" + x).hidden = x !== v; });
+    Array.prototype.forEach.call(document.querySelectorAll("#tabbar button"), function (b) { b.setAttribute("aria-current", b.getAttribute("data-v") === v ? "page" : "false"); });
+    window.scrollTo(0, 0);
+    ({ overview: loadOverview, pay: loadPay, rooms: loadRooms, daily: loadDaily, bracket: loadBracket, board: loadBoard, pairs: loadPairs })[v]();
+  }
+
+  /* Overview */
+  function loadOverview() {
+    Promise.all([call("admin_stats"), call("admin_list_tournaments")]).then(function (r) {
+      var s = r[0], t = (r[1] || []).slice(0, 8);
+      $("badge").hidden = !s.to_check; $("badge").textContent = s.to_check;
+      $("v-overview").innerHTML = '<h2>Overview</h2><div class="stats">' +
+        '<div class="stat hot"><b>' + s.to_check + '</b><span>Payments to check</span></div>' +
+        '<div class="stat"><b>' + inr(s.revenue) + '</b><span>Confirmed revenue</span></div>' +
+        '<div class="stat"><b>' + s.paid + '</b><span>Paid players</span></div>' +
+        '<div class="stat"><b>' + s.bookings + '</b><span>Total bookings</span></div>' +
+        '<div class="stat"><b>' + s.today + '</b><span>Matches today</span></div>' +
+        '<div class="stat"><b>' + s.upcoming + '</b><span>Upcoming matches</span></div></div>' +
+        (s.to_check ? '<button class="btn" data-go="pay">Check ' + s.to_check + ' payment' + (s.to_check > 1 ? "s" : "") + '</button>' : '<p class="muted">All payments are checked.</p>') +
+        '<h2 style="margin-top:22px">Next matches</h2>' + t.map(function (x) {
+          return '<div class="box"><div class="row"><strong>' + esc(x.name) + '</strong><span class="muted">' + when(x.starts_at) + '</span></div><div class="muted">Booked ' + x.filled + '/' + x.slots + ' &middot; Paid ' + x.paid + ' &middot; Room ' + (x.room_id ? '<b style="color:var(--good)">set</b>' : '<b style="color:var(--accent)">not set</b>') + '</div></div>';
+        }).join("");
+    }).catch(fail);
+  }
+
+  /* Payments */
+  function loadPay() { call("admin_list_registrations").then(function (d) { regs = d || []; renderPay(); }).catch(fail); }
+  function renderPay() {
+    var n = function (s) { return regs.filter(function (x) { return x.payment_status === s; }).length; };
+    var tabs = [["submitted", "Needs check", n("submitted")], ["pending", "Not paid", n("pending")], ["paid", "Paid", n("paid")], ["refunded", "Refunded", n("refunded")], ["all", "All", regs.length]];
+    var list = regs.filter(function (x) {
+      if (filter !== "all" && x.payment_status !== filter) return false;
+      return !q || (x.team + " " + x.captain + " " + x.phone + " " + x.uid + " " + (x.utr || "")).toLowerCase().indexOf(q) > -1;
+    });
+    $("badge").hidden = !n("submitted"); $("badge").textContent = n("submitted");
+    var keep = document.activeElement && document.activeElement.id === "search";
+    $("v-pay").innerHTML = '<h2>Payments</h2><input id="search" placeholder="Search team, name, phone, UID, UTR" value="' + esc(q) + '">' +
+      '<div class="tabs">' + tabs.map(function (t) { return '<button class="tab" data-f="' + t[0] + '" aria-pressed="' + (filter === t[0]) + '">' + t[1] + " (" + t[2] + ")</button>"; }).join("") + '</div>' +
+      (list.length ? list.map(card).join("") : '<p class="muted">Nothing here.</p>');
+    if (keep) { var s = $("search"); s.focus(); s.setSelectionRange(s.value.length, s.value.length); }
+    Array.prototype.forEach.call($("v-pay").querySelectorAll("img[data-p]"), function (im) {
+      sb.storage.from("receipts").createSignedUrl(im.getAttribute("data-p"), 300).then(function (r) { if (r.data && r.data.signedUrl) im.src = r.data.signedUrl; else im.alt = "Could not load"; });
+    });
+  }
+  function card(x) {
+    var mates = (x.mates || []).map(esc).join(", ") || "-";
+    return '<article class="box" data-id="' + x.id + '"><div class="row"><div><strong>' + esc(x.team) + '</strong> <span class="muted">&middot; ' + esc(x.tournament) + '</span></div>' +
+      '<div><span class="pill ' + esc(x.payment_status) + '">pay: ' + esc(x.payment_status) + '</span><span class="pill ' + esc(x.uid_status) + '">uid: ' + esc(x.uid_status) + '</span></div></div>' +
+      '<dl class="grid"><div><dt>Captain</dt><dd>' + esc(x.captain) + '</dd></div><div><dt>Game UID</dt><dd>' + esc(x.uid) + '</dd></div>' +
+      '<div><dt>WhatsApp</dt><dd><a style="color:var(--accent)" href="https://wa.me/91' + esc(x.phone) + '">' + esc(x.phone) + '</a></dd></div>' +
+      '<div><dt>Prize UPI</dt><dd>' + esc(x.payout_upi || "-") + '</dd></div><div><dt>Fee</dt><dd>' + inr(x.fee) + '</dd></div><div><dt>UTR</dt><dd>' + esc(x.utr || "-") + '</dd></div><div><dt>Teammate UIDs</dt><dd>' + mates + '</dd></div>' +
+      '<div><dt>Booked</dt><dd>' + when(x.created_at) + '</dd></div><div><dt>Receipt sent</dt><dd>' + when(x.receipt_at) + '</dd></div></dl>' +
+      (x.receipt_path ? '<div class="imgs"><img data-p="' + esc(x.receipt_path) + '" alt="Receipt"></div>' : '') +
+      '<div class="actions"><button class="btn good sm" data-a="paid">Mark paid</button><button class="btn sm" data-a="refunded">Refund</button><button class="btn good sm" data-a="verified">UID ok</button><button class="btn sm" data-a="rejected">UID rejected</button></div></article>';
+  }
+  $("v-pay").addEventListener("input", function (e) { if (e.target.id === "search") { q = e.target.value.trim().toLowerCase(); renderPay(); } });
+  $("v-pay").addEventListener("click", function (e) {
+    var t = e.target.closest("button[data-f]");
+    if (t) { filter = t.getAttribute("data-f"); return renderPay(); }
+    var b = e.target.closest("button[data-a]"); if (!b) return;
+    var id = Number(b.closest("article").getAttribute("data-id")), a = b.getAttribute("data-a");
+    var pay = (a === "paid" || a === "refunded") ? a : null, uid = (a === "verified" || a === "rejected") ? a : null;
+    if (a === "refunded" && !confirm("Mark this registration as refunded?")) return;
+    b.disabled = true;
+    call("admin_set_status", { p_reg: id, p_payment: pay, p_uid_status: uid }).then(function () {
+      var row = regs.filter(function (x) { return x.id === id; })[0];
+      if (row) { if (pay) row.payment_status = pay; if (uid) row.uid_status = uid; }
+      renderPay();
+    }).catch(function (er) { b.disabled = false; fail(er); });
+  });
+
+  /* Rooms */
+  function loadRooms() {
+    call("admin_list_tournaments").then(function (list) {
+      $("v-rooms").innerHTML = '<h2>Room IDs</h2><p class="muted">Players see the Room ID and password only after you mark their payment as Paid.</p>' + ((list || []).length ? list.map(function (t) {
+        return '<article class="box" data-id="' + t.id + '"><div class="row"><strong>' + esc(t.name) + '</strong><span class="muted">' + when(t.starts_at) + ' &middot; paid ' + t.paid + '/' + t.filled + '</span></div>' +
+          '<div class="form"><label>Room ID<input data-f="rid" maxlength="40" value="' + esc(t.room_id || "") + '"></label><label>Password<input data-f="rpw" maxlength="40" value="' + esc(t.room_password || "") + '"></label></div>' +
+          '<div class="actions"><button class="btn good sm" data-save="1">Save</button></div></article>';
+      }).join("") : '<p class="muted">No upcoming tournaments.</p>');
+    }).catch(fail);
+  }
+  $("v-rooms").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-save]"); if (!b) return;
+    var c = b.closest("article"); b.disabled = true;
+    call("admin_set_room", { p_tournament: Number(c.getAttribute("data-id")), p_room_id: c.querySelector('[data-f="rid"]').value, p_password: c.querySelector('[data-f="rpw"]').value }).then(function () {
+      b.disabled = false; b.textContent = "Saved"; setTimeout(function () { b.textContent = "Save"; }, 1500);
+    }).catch(function (er) { b.disabled = false; fail(er); });
+  });
+
+  /* Daily templates */
+  function opt(list, v) { return list.map(function (o) { return '<option' + (o === v ? " selected" : "") + '>' + o + '</option>'; }).join(""); }
+  function tcard(t) {
+    t = t || { name: "", game: "BGMI", mode: "Online", fmt: "Solo", fee: 100, prize: 1000, slots: 50, place: "Custom room", start_time: "20:00", active: true };
+    return '<article class="box" data-id="' + (t.id || "") + '"><div class="row"><strong>' + (t.id ? esc(t.name) : "New daily tournament") + '</strong><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" data-f="active"' + (t.active ? " checked" : "") + '> Active</label></div>' +
+      '<div class="form"><label>Name<input data-f="name" maxlength="60" value="' + esc(t.name) + '"></label>' +
+      '<label>Game<select data-f="game">' + opt(["BGMI", "Free Fire"], t.game) + '</select></label>' +
+      '<label>Format<select data-f="fmt">' + opt(["Solo", "Duo", "Squad"], t.fmt) + '</select></label>' +
+      '<label>Mode<select data-f="mode">' + opt(["Online", "Offline"], t.mode) + '</select></label>' +
+      '<label>Entry fee (&#8377;)<input data-f="fee" type="number" min="0" value="' + t.fee + '"></label>' +
+      '<label>Prize pool (&#8377;)<input data-f="prize" type="number" min="0" value="' + t.prize + '"></label>' +
+      '<label>Slots<input data-f="slots" type="number" min="1" value="' + t.slots + '"></label>' +
+      '<label>Start time (IST)<input data-f="start_time" type="time" value="' + esc(t.start_time) + '"></label>' +
+      '<label>Place / map<input data-f="place" maxlength="60" value="' + esc(t.place) + '"></label></div>' +
+      '<div class="actions"><button class="btn good sm" data-save="1">Save</button></div></article>';
+  }
+  function loadDaily() {
+    call("admin_list_templates").then(function (list) {
+      $("v-daily").innerHTML = '<h2>Daily tournaments</h2><p class="muted">These are created automatically every night at 12:30 AM for the next 3 days. After editing, press "Apply and create now" to update upcoming matches that have no bookings yet. Matches that already have bookings keep their old settings.</p>' +
+        '<div class="actions" style="margin:0 0 14px"><button class="btn sm" id="gen">Apply and create now</button><button class="btn ghost sm" id="addT">Add new</button></div><div id="tlist">' + (list || []).map(tcard).join("") + '</div>';
+    }).catch(fail);
+  }
+  $("v-daily").addEventListener("click", function (e) {
+    if (e.target.id === "addT") { $("tlist").insertAdjacentHTML("afterbegin", tcard()); return; }
+    if (e.target.id === "gen") { e.target.disabled = true; call("admin_generate_now").then(function (n) { e.target.disabled = false; alert("Done. Upcoming matches updated. " + n + " new tournament" + (n === 1 ? "" : "s") + " created."); }).catch(function (er) { e.target.disabled = false; fail(er); }); return; }
+    var b = e.target.closest("[data-save]"); if (!b) return;
+    var c = b.closest("article"), p = { id: c.getAttribute("data-id") || null };
+    Array.prototype.forEach.call(c.querySelectorAll("[data-f]"), function (f) { p[f.getAttribute("data-f")] = f.type === "checkbox" ? f.checked : f.value; });
+    if (!p.name.trim()) return alert("Please enter a name.");
+    b.disabled = true;
+    call("admin_save_template", { p: p }).then(function (id) { c.setAttribute("data-id", id); b.disabled = false; b.textContent = "Saved"; setTimeout(function () { b.textContent = "Save"; }, 1500); }).catch(function (er) { b.disabled = false; fail(er); });
+  });
+
+  /* Knockout bracket */
+  var brT = null, tlist = [], brData = [], brMax = 0;
+  function rname(r, max) { var rem = max - r; return rem === 0 ? "Final" : rem === 1 ? "Semi-final" : rem === 2 ? "Quarter-final" : "Round of " + Math.pow(2, rem + 1); }
+  function loadBracket() {
+    call("admin_list_tournaments").then(function (list) {
+      tlist = list || [];
+      if (!tlist.some(function (t) { return t.id === brT; })) brT = tlist.length ? tlist[0].id : null;
+      if (brT) refreshBracket(); else drawBracket([]);
+    }).catch(fail);
+  }
+  function refreshBracket() { call("admin_get_bracket", { p_tournament: brT }).then(function (d) { brData = d || []; drawBracket(brData); }).catch(fail); }
+  function mcard(m) {
+    var nm = function (n, id) { return id ? esc(n) : '<i class="muted">TBD</i>'; };
+    var ready = m.a && m.b, out = '<article class="box" data-m="' + m.id + '"><div class="row"><b>' + nm(m.a_name, m.a) + '</b><span class="muted">vs</span><b>' + nm(m.b_name, m.b) + '</b></div>';
+    if (!ready) return out + '<p class="muted">Waiting for earlier matches.</p></article>';
+    out += '<div class="actions"><button class="btn good sm" data-win="' + m.a + '"' + (m.winner === m.a ? " disabled" : "") + '>' + esc(m.a_name) + ' wins</button><button class="btn good sm" data-win="' + m.b + '"' + (m.winner === m.b ? " disabled" : "") + '>' + esc(m.b_name) + ' wins</button>' + (m.winner ? '<button class="btn ghost sm" data-win="">Undo</button>' : '') + '</div>';
+    if (m.winner) out += '<p class="muted">Winner: <b style="color:var(--good)">' + esc(m.winner === m.a ? m.a_name : m.b_name) + '</b></p>';
+    if (m.winner && m.round === brMax) {
+      var wu = m.winner === m.a ? m.a_upi : m.b_upi, wn = m.winner === m.a ? m.a_name : m.b_name;
+      out += '<div class="box" style="border-left-color:var(--good)"><b>Champion prize: ' + inr(m.prize) + '</b><p class="muted">Pay to UPI: <b>' + esc(wu || "-") + '</b></p><div class="actions"><button class="btn sm" data-copy="' + esc(wu || "") + '">Copy UPI</button><a class="btn good sm" style="text-decoration:none;display:inline-flex;align-items:center" href="upi://pay?pa=' + encodeURIComponent(wu || "") + '&amp;pn=' + encodeURIComponent(wn) + '&amp;am=' + m.prize + '&amp;cu=INR&amp;tn=Prize">Pay in UPI app</a></div></div>';
+    }
+    return out + '<div class="form"><label>Room ID<input data-f="rid" maxlength="40" value="' + esc(m.room_id || "") + '"></label><label>Password<input data-f="rpw" maxlength="40" value="' + esc(m.room_password || "") + '"></label></div><div class="actions"><button class="btn sm" data-room="1">Save room</button></div></article>';
+  }
+  function drawBracket(ms) {
+    var max = ms.reduce(function (a, m) { return Math.max(a, m.round); }, 0); brMax = max;
+    var opts = tlist.map(function (t) { return '<option value="' + t.id + '"' + (t.id === brT ? " selected" : "") + '>' + esc(t.name) + " - " + when(t.starts_at) + " (paid " + t.paid + ")</option>"; }).join("");
+    var h = '<h2>Knockout bracket</h2><p class="muted">Pick a tournament, generate the bracket from its PAID teams (random pairs, byes are added automatically), then tap the winner of each match. The next round fills itself.</p>' +
+      (tlist.length ? '<label>Tournament<select id="brSel">' + opts + '</select></label><div class="actions"><button class="btn sm" id="brGen">' + (ms.length ? "Re-generate bracket" : "Generate bracket") + '</button></div>' : '<p class="muted">No tournaments yet.</p>');
+    if (!ms.length) h += '<p class="muted">No bracket yet for this tournament.</p>';
+    for (var r = 1; r <= max; r++) h += '<h3 class="rh">' + rname(r, max) + '</h3>' + ms.filter(function (m) { return m.round === r && (r > 1 || (m.a && m.b)); }).map(mcard).join("");
+    $("v-bracket").innerHTML = h;
+  }
+  $("v-bracket").addEventListener("change", function (e) { if (e.target.id === "brSel") { brT = Number(e.target.value); refreshBracket(); } });
+  $("v-bracket").addEventListener("click", function (e) {
+    var t = e.target, cp = t.closest("[data-copy]");
+    if (cp) { if (navigator.clipboard) navigator.clipboard.writeText(cp.getAttribute("data-copy")); return; }
+    if (t.id === "brGen") {
+      var has = brData.length > 0;
+      if (has && !confirm("This deletes the current bracket and all results. Continue?")) return;
+      t.disabled = true;
+      call("admin_generate_bracket", { p_tournament: brT, p_replace: has }).then(function (r) { t.disabled = false; alert("Bracket ready: " + r.teams + " teams, " + r.rounds + " rounds."); refreshBracket(); }).catch(function (er) { t.disabled = false; fail(er); });
+      return;
+    }
+    var w = t.closest("[data-win]"), rm = t.closest("[data-room]");
+    if (!w && !rm) return;
+    var card = t.closest("article"), id = Number(card.getAttribute("data-m"));
+    if (w) { w.disabled = true; call("admin_set_winner", { p_match: id, p_winner: w.getAttribute("data-win") ? Number(w.getAttribute("data-win")) : null }).then(refreshBracket).catch(function (er) { w.disabled = false; fail(er); }); }
+    else { rm.disabled = true; call("admin_set_match_room", { p_match: id, p_room_id: card.querySelector('[data-f="rid"]').value, p_password: card.querySelector('[data-f="rpw"]').value }).then(function () { rm.disabled = false; rm.textContent = "Saved"; setTimeout(function () { rm.textContent = "Save room"; }, 1500); }).catch(function (er) { rm.disabled = false; fail(er); }); }
+  });
+
+  /* Shell */
+
+  /* Leaderboard updater */
+  var bdG = "BGMI", bdF = "Squad", bdData = null;
+  function checkBoard() {
+    call("admin_leaderboard_list", { p_game: "BGMI", p_fmt: "Solo" }).then(function (d) { $("bdBadge").hidden = !!(d && d.updated_today); }).catch(function () {});
+  }
+  function entryRow() {
+    return '<div class="box" data-row="1"><div class="form">' +
+      '<label>Player / team name<input data-f="name" maxlength="30" autocomplete="off"></label>' +
+      '<label>Matches played<input data-f="matches" type="number" inputmode="numeric" min="0" max="50" value="1"></label>' +
+      '<label>Placement points<input data-f="placement" type="number" inputmode="numeric" min="0" max="1000" value="0"></label>' +
+      '<label>Kills<input data-f="kills" type="number" inputmode="numeric" min="0" max="1000" value="0"></label></div>' +
+      '<div class="actions"><button class="btn ghost sm" data-rm="1">Remove row</button></div></div>';
+  }
+  function loadBoard() {
+    call("admin_leaderboard_list", { p_game: bdG, p_fmt: bdF }).then(function (d) { bdData = d || { rows: [] }; $("bdBadge").hidden = !!bdData.updated_today; drawBoard(); }).catch(fail);
+  }
+  function drawBoard() {
+    var d = bdData, rows = d.rows || [];
+    var pills = function (list, cur, attr) { return '<div class="tabs">' + list.map(function (x) { return '<button class="tab" ' + attr + '="' + x + '" aria-pressed="' + (x === cur) + '">' + x + '</button>'; }).join("") + '</div>'; };
+    $("v-board").innerHTML = '<h2>Leaderboard updater</h2>' +
+      '<div class="box"><span class="pill ' + (d.updated_today ? "paid" : "submitted") + '">' + (d.updated_today ? "Updated today" : "Not updated today") + '</span>' +
+      '<span class="muted">Last update: ' + (d.last_updated ? esc(when(d.last_updated)) : "never") + '</span>' +
+      '<p class="muted" style="margin:8px 0 0">Update this once a day after the matches. Enter each player or team result and it is added to their running total on the site.</p></div>' +
+      pills(["BGMI", "Free Fire", "PUBG Mobile"], bdG, "data-bg") + pills(["Solo", "Duo", "Squad"], bdF, "data-bf") +
+      '<h2 style="font-size:1.15rem;margin-top:16px">Add today\'s results</h2><div id="newRows">' + entryRow() + '</div>' +
+      '<div class="actions"><button class="btn ghost sm" id="addRow">Add another row</button><button class="btn good sm" id="saveDay">Save today\'s results</button></div><div class="msg" id="bdMsg" role="status"></div>' +
+      '<h2 style="font-size:1.15rem;margin-top:22px">Current ' + esc(bdG) + ' ' + esc(bdF) + ' board (' + rows.length + ')</h2>' +
+      (rows.length ? rows.map(function (r, i) {
+        return '<article class="box" data-id="' + r.id + '"><div class="row"><strong>#' + (i + 1) + ' &middot; total ' + (r.placement + r.kills) + '</strong><span class="muted">' + esc(when(r.updated_at)) + '</span></div><div class="form">' +
+          '<label>Name<input data-f="name" maxlength="30" value="' + esc(r.name) + '"></label>' +
+          '<label>Matches<input data-f="matches" type="number" inputmode="numeric" min="0" value="' + r.matches + '"></label>' +
+          '<label>Placement points<input data-f="placement" type="number" inputmode="numeric" min="0" value="' + r.placement + '"></label>' +
+          '<label>Kills<input data-f="kills" type="number" inputmode="numeric" min="0" value="' + r.kills + '"></label></div>' +
+          '<div class="actions"><button class="btn good sm" data-save="1">Save</button><button class="btn ghost sm" data-del="1">Delete</button></div></article>';
+      }).join("") : '<p class="muted">No results yet for this board.</p>') +
+      (rows.length ? '<div class="actions"><button class="btn ghost sm" id="resetBoard">Clear this whole board</button></div>' : '');
+  }
+  function num(v) { var n = parseInt(v, 10); return isNaN(n) ? 0 : n; }
+  $("v-board").addEventListener("click", function (e) {
+    var t = e.target, b;
+    if ((b = t.closest("[data-bg]"))) { bdG = b.getAttribute("data-bg"); loadBoard(); return; }
+    if ((b = t.closest("[data-bf]"))) { bdF = b.getAttribute("data-bf"); loadBoard(); return; }
+    if (t.id === "addRow") { $("newRows").insertAdjacentHTML("beforeend", entryRow()); return; }
+    if (t.closest("[data-rm]")) { var rw = t.closest("[data-row]"); if ($("newRows").children.length > 1) rw.remove(); else Array.prototype.forEach.call(rw.querySelectorAll("input"), function (i) { if (i.getAttribute("data-f") === "name") i.value = ""; }); return; }
+    if (t.id === "saveDay") {
+      var out = [], bad = "";
+      Array.prototype.forEach.call($("newRows").querySelectorAll("[data-row]"), function (rw) {
+        var g = function (k) { return rw.querySelector('[data-f="' + k + '"]').value; }, nm = g("name").trim();
+        if (!nm) return;
+        var m = num(g("matches")), pl = num(g("placement")), k = num(g("kills"));
+        if (m < 0 || m > 50 || pl < 0 || pl > 1000 || k < 0 || k > 1000) bad = "Check the numbers for " + nm + " (matches 0-50, points and kills 0-1000).";
+        out.push({ name: nm, matches: m, placement: pl, kills: k });
+      });
+      if (bad) { $("bdMsg").textContent = bad; return; }
+      if (!out.length) { $("bdMsg").textContent = "Enter at least one name."; return; }
+      t.disabled = true; $("bdMsg").textContent = "";
+      call("admin_leaderboard_add_day", { p_game: bdG, p_fmt: bdF, p_rows: out }).then(function (n) { alert("Saved. " + n + " result" + (n === 1 ? "" : "s") + " added to the " + bdG + " " + bdF + " board."); loadBoard(); }).catch(function (er) { t.disabled = false; fail(er); });
+      return;
+    }
+    if (t.id === "resetBoard") {
+      if (!confirm("Delete ALL rows of the " + bdG + " " + bdF + " board? This cannot be undone.")) return;
+      call("admin_leaderboard_reset", { p_game: bdG, p_fmt: bdF }).then(loadBoard).catch(fail); return;
+    }
+    var card = t.closest("article[data-id]"); if (!card) return;
+    var id = Number(card.getAttribute("data-id"));
+    if (t.closest("[data-del]")) { if (!confirm("Delete this row?")) return; call("admin_leaderboard_delete", { p_id: id }).then(loadBoard).catch(fail); return; }
+    if (t.closest("[data-save]")) {
+      var f = function (k) { return card.querySelector('[data-f="' + k + '"]').value; }, sv = t.closest("[data-save]");
+      sv.disabled = true;
+      call("admin_leaderboard_set", { p_id: id, p_name: f("name"), p_matches: num(f("matches")), p_placement: num(f("placement")), p_kills: num(f("kills")) }).then(function () { sv.disabled = false; sv.textContent = "Saved"; setTimeout(loadBoard, 700); }).catch(function (er) { sv.disabled = false; fail(er); });
+    }
+  });
+
+  /* Pairs: every pair that has been made, plus players still waiting for an opponent */
+  var pairsData = { pairs: [], waiting: [] }, pairTab = "pairs", pairQ = "";
+  function loadPairs() { call("admin_list_pairs").then(function (d) { pairsData = d || { pairs: [], waiting: [] }; renderPairs(); }).catch(fail); }
+  function payLabel(st) { return st === "submitted" ? "receipt sent" : st; }
+  function playerBox(p) {
+    var mates = (p.mates || []).filter(Boolean);
+    return '<div class="box"><div class="row"><strong>' + esc(p.team) + '</strong><span><span class="pill ' + esc(p.payment_status) + '">' + esc(payLabel(p.payment_status)) + '</span><span class="pill ' + esc(p.uid_status) + '">UID ' + esc(p.uid_status) + '</span>' + (p.result ? '<span class="pill ' + (p.result === "won" ? "paid" : "rejected") + '">' + esc(p.result) + '</span>' : '') + '</span></div>' +
+      '<dl class="grid"><div><dt>Captain</dt><dd>' + esc(p.captain) + '</dd></div><div><dt>UID</dt><dd>' + esc(p.uid) + '</dd></div><div><dt>Phone</dt><dd>' + esc(p.phone) + '</dd></div>' +
+      (mates.length ? '<div><dt>Teammate UIDs</dt><dd>' + esc(mates.join(", ")) + '</dd></div>' : '') +
+      '<div><dt>Prize UPI</dt><dd>' + esc(p.payout_upi || "-") + '</dd></div></dl>' +
+      '<div class="actions"><a class="btn ghost sm" href="tel:+91' + esc(p.phone) + '">Call</a><a class="btn ghost sm" target="_blank" rel="noopener" href="https://wa.me/91' + esc(p.phone) + '">WhatsApp</a>' +
+      '<button class="btn ghost sm" type="button" data-copy="' + esc(p.uid) + '">Copy UID</button></div></div>';
+  }
+  function pairText(x) { return [x.team, x.captain, x.uid, x.phone, x.tournament, x.payout_upi].join(" ").toLowerCase(); }
+  function renderPairs() {
+    var d = pairsData;
+    $("v-pairs").innerHTML = '<h2>Pairs</h2><div class="box"><strong>' + d.pairs.length + ' pair' + (d.pairs.length === 1 ? "" : "s") + '</strong> <span class="muted">&middot; ' + d.waiting.length + ' player' + (d.waiting.length === 1 ? "" : "s") + ' waiting for an opponent</span>' +
+      '<p class="muted" style="margin:6px 0 0">A pair is made automatically when two players book the same tournament. Both players see each other\'s UID in My bookings.</p></div>' +
+      '<div class="tabs"><button class="tab" data-pt="pairs" aria-pressed="' + (pairTab === "pairs") + '">Pairs (' + d.pairs.length + ')</button><button class="tab" data-pt="waiting" aria-pressed="' + (pairTab === "waiting") + '">Waiting (' + d.waiting.length + ')</button></div>' +
+      '<input id="pairSearch" type="search" placeholder="Search team, captain, UID, phone" aria-label="Search pairs" value="' + esc(pairQ) + '"><div id="pairList" style="margin-top:12px"></div>';
+    drawPairList();
+  }
+  function drawPairList() {
+    var q = pairQ.trim().toLowerCase(), d = pairsData, html = "";
+    if (pairTab === "pairs") {
+      var list = d.pairs.filter(function (x) { return !q || (pairText(x.a) + " " + pairText(x.b)).indexOf(q) !== -1; });
+      html = list.length ? list.map(function (x) {
+        var same = x.a.tournament === x.b.tournament;
+        return '<article class="box"><div class="row"><strong>' + esc(x.a.tournament) + (same ? "" : ' <span class="vs">vs</span> ' + esc(x.b.tournament)) + '</strong><span class="muted">' + esc(x.a.game) + ' ' + esc(x.a.fmt) + ' &middot; ' + esc(when(x.a.starts_at)) + '</span></div>' +
+          (x.match_time ? '<div class="muted">Match time: ' + esc(when(x.match_time)) + '</div>' : '') +
+          '<div class="pairgrid">' + playerBox(x.a) + playerBox(x.b) + '</div>' +
+          '<div class="actions"><button class="btn good sm" type="button" data-copy="' + esc(x.a.team + ": " + x.a.uid + " | " + x.b.team + ": " + x.b.uid) + '">Copy both UIDs</button></div></article>';
+      }).join("") : '<p class="muted">' + (q ? "No pair matches your search." : "No pairs yet. A pair appears here as soon as two players book the same tournament.") + '</p>';
+    } else {
+      var w = d.waiting.filter(function (x) { return !q || pairText(x).indexOf(q) !== -1; });
+      html = w.length ? w.map(function (x) {
+        return '<article class="box"><div class="row"><strong>' + esc(x.tournament) + '</strong><span class="muted">' + esc(x.game) + ' ' + esc(x.fmt) + ' &middot; ' + esc(when(x.starts_at)) + '</span></div><div class="pairgrid">' + playerBox(x) + '</div></article>';
+      }).join("") : '<p class="muted">' + (q ? "No waiting player matches your search." : "Nobody is waiting for an opponent right now.") + '</p>';
+    }
+    $("pairList").innerHTML = html;
+  }
+  $("v-pairs").addEventListener("input", function (e) { if (e.target.id === "pairSearch") { pairQ = e.target.value; drawPairList(); } });
+  $("v-pairs").addEventListener("click", function (e) {
+    var t = e.target.closest("[data-pt]");
+    if (t) { pairTab = t.getAttribute("data-pt"); renderPairs(); return; }
+    var c = e.target.closest("[data-copy]");
+    if (c) { var v = c.getAttribute("data-copy"); try { navigator.clipboard.writeText(v); c.textContent = "Copied"; setTimeout(function () { c.textContent = c.textContent === "Copied" ? (v.indexOf("|") > -1 ? "Copy both UIDs" : "Copy UID") : c.textContent; }, 1200); } catch (er) { alert(v); } }
+  });
+  $("tabbar").addEventListener("click", function (e) { var b = e.target.closest("button[data-v]"); if (b) go(b.getAttribute("data-v")); });
+  $("v-overview").addEventListener("click", function (e) { var b = e.target.closest("[data-go]"); if (b) go(b.getAttribute("data-go")); });
+  $("loginForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var ph = $("ph").value.trim(), pw = $("pw").value;
+    if (!/^[6-9][0-9]{9}$/.test(ph)) return ($("loginMsg").textContent = "Enter a valid 10-digit number.");
+    $("loginMsg").textContent = "";
+    sb.auth.signInWithPassword({ email: ph + "@clutcharena.in", password: pw }).then(function (r) {
+      if (r.error) return ($("loginMsg").textContent = "Incorrect number or password.");
+      $("pw").value = ""; call("admin_stats").then(start).catch(function () {});
+    });
+  });
+  $("logout").addEventListener("click", function () { sb.auth.signOut().then(function () { showLogin(""); }); });
+  sb.auth.getSession().then(function (r) { if (r.data && r.data.session) call("admin_stats").then(start).catch(function () {}); });
+})();
+</script>
+<script>(function(){var t=document.getElementById("tabbar"),p=document.getElementById("pgTitle");function u(){var c=t.querySelector('[aria-current=page] span');if(c)p.textContent=c.textContent}new MutationObserver(u).observe(t,{attributes:true,subtree:true,attributeFilter:["aria-current"]});u()})();</script>
+</body>
+</html>
